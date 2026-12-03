@@ -1,36 +1,56 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Argee Bantang — portfolio
 
-## Getting Started
+Personal portfolio: Next.js 15 (App Router), TypeScript, Tailwind CSS 4. Every page is prerendered as static HTML.
 
-First, run the development server:
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev          # http://localhost:3000
+npm run build && npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Where things live
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Path | What |
+|---|---|
+| `src/content/profile.ts` | **All site copy** — hero, about, skills, experience, projects and case studies. Edit this, not the components. |
+| `src/app/page.tsx` | Home page sections |
+| `src/app/projects/[slug]/page.tsx` | Case-study template (one page per project in `profile.ts`) |
+| `src/app/resume/page.tsx` | Printable résumé; the PDF is generated from it |
+| `public/projects/*` | Project screenshots |
+| `public/argee-bantang-resume.pdf` | Generated résumé (`npm run resume:pdf`) |
+| `tests/site.spec.ts` | Playwright QA suite |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Content rules
 
-## Learn More
+- Personal-project claims must be checkable in that project's code or git history. Numbers on the site were verified on 3 Dec 2026 (KitchenERP: 253 tests run and passing, 39 Prisma models, 41 migrations, 152 commits, 45 merged PRs; Insurance Tracker: 46 + 64 commits).
+- Employer work comes from the résumé and Argee's own account. Engagia and BoxTrakker may be named (Argee confirmed this) and described in words, but never with code, screenshots, client names, hostnames or internal URLs. The QA suite fails on known employer hostnames, client names and private repo names.
+- No phone number or street address anywhere public. The QA suite fails if one appears.
+- KitchenERP screenshots use its fictional seed data. Insurance Tracker screenshots are the real PWA running against sample records, with the hard-coded account name masked.
 
-To learn more about Next.js, take a look at the following resources:
+## Update the résumé PDF
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+After changing `profile.ts`:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm run build && npm start            # in one terminal
+npm run resume:pdf                    # in another; writes public/argee-bantang-resume.pdf
+```
 
-## Deploy on Vercel
+## QA (Playwright)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+npx playwright install chromium       # once
+npm run test:e2e                      # builds, serves and tests desktop, tablet and phone
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Checks: HTTP 200 on every page, no console errors, no broken images, no horizontal overflow, one `h1` and alt text everywhere, axe WCAG 2.1 AA (serious/critical), every internal link and `#anchor` resolves, navigation reaches each section, the mobile menu closes, the PDF downloads, external project links are live, unknown routes 404, and a list of forbidden strings (phone, IPs, AWS hosts and account IDs, employer product names) never appears.
+
+Options: `BASE_URL=https://your-domain npm run test:e2e` tests a deployed site; `PW_CHANNEL=msedge` (or `chrome`) uses an installed browser; `SKIP_EXTERNAL=1` skips the GitHub link check.
+
+On WSL, Playwright's Chromium needs system libraries once: `sudo npx playwright install-deps chromium`.
+
+## Deploy
+
+Vercel: import the repo; no configuration needed. Set `NEXT_PUBLIC_SITE_URL` to the final domain (e.g. `https://argeebantang.dev`) so canonical URLs, the sitemap and Open Graph tags use it. Any Node host works too: `npm run build && npm start`.
