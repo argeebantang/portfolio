@@ -224,10 +224,13 @@ export const projects: Project[] = [
     highlights: [
       'Centralised real-time inventory: stock per kitchen and outlet updates live, and every change is an append-only ledger row tied to the document that caused it.',
       'Receiving and releasing: deliveries received against purchase orders, and transfers between locations counted on arrival, with any shortfall logged and valued.',
-      'Order processing and fulfilment: purchase requests to purchase orders, outlet stock requests fulfilled by transfers, and recipe-driven production and product conversions.',
-      'Item codes, lot and expiry tracking, and QR labels scanned with a phone camera. Stock is picked soonest-expiry first, and pending conversions reserve what they will use.',
-      'Executive dashboards and analytics: costing trends, 7 reports exported to Excel and PDF, a weekly management summary, and AI insights on the Claude API.',
-      'Access control and audit trails: 6 roles with separation of duties, a decision history on every approved document, and notifications by in-app bell and email.',
+      'Order processing and fulfilment: purchase requests to purchase orders, outlet stock requests fulfilled by transfers, and recipe-driven production orders.',
+      'Product conversions: unsold stock is turned into a new product through a conversion recipe, using the soonest-expiring lots first and carrying the original cost into the new product.',
+      'Executive dashboards, costing and reports: every batch costed at that day’s ingredient prices with planned-vs-actual variance, a costing dashboard, a weekly management summary, and 7 reports that export to formatted Excel and PDF.',
+      'Seven AI features on the Claude API, including a natural-language assistant that runs SQL only through a read-only database role.',
+      'Notification bell and email notifications: the right people are told the moment something needs them, reminded if an approval waits over 24 hours, and emailed daily and weekly PDF reports.',
+      'Item codes, lot and expiry tracking, and QR-labelled transfers that outlets receive by scanning the label with a phone.',
+      'Access control and audit trails: 6 roles with separation of duties and a decision history on every approved document.',
     ],
     overview:
       'KitchenERP is a centralised inventory and operations system for a multi-branch food business: central kitchens (commissaries) buy raw materials and produce, and outlets sell (the example business is a Filipino roast-pork chain). It covers real-time inventory across locations, receiving and transfers with QR labels and phone scanning, purchasing, order fulfilment, recipe-driven production and product conversions, lot and expiry tracking, costing, dashboards and reports, notifications, and role-based access with audit trails.',
