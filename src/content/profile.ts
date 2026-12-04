@@ -107,12 +107,12 @@ export const experience: Job[] = [
     role: 'Software Developer',
     company: 'Trade Dynamics Consulting International Inc.',
     period: '2020 – Sep 2026',
-    highlights: ['2× faster reports', '1M+ monthly records', 'Client integration API', 'Release automation (CI/CD)', 'Company-wide ticketing', 'OpenAI chatbot', 'Google Maps API', 'MFA', 'Mentoring'],
+    highlights: ['2× faster reports', '1M+ monthly records', 'Client integration API', 'Release automation (CI/CD)', 'Doovop ticketing & SLA', 'OpenAI chatbot', 'Google Maps API', 'MFA', 'Mentoring'],
     summary: 'Developed, maintained, enhanced and troubleshot production web applications and internal business systems.',
     points: [
       'Optimised reports over 1M+ monthly sales records, making them about 2× faster through query optimisation, indexing and caching.',
       'Designed a centralised SQL execution tool (TMS) that runs one query against every client company’s database, across multiple servers, in a single click, reducing manual errors.',
-      'Major contributor to the development and deployment of a company-wide ticketing system (React + Laravel) used daily by multiple internal teams, and integrated an OpenAI API–powered chatbot to help handle routine queries.',
+      'Major contributor to the development and deployment of Doovop, the company-wide ticketing and work-management platform (React + Laravel) used daily by internal teams and by clients, and integrated an OpenAI API–powered chatbot to help handle routine queries.',
       'Built and maintained REST APIs, implemented multi-factor authentication, and automated email workflows with cron jobs and event-based triggers.',
       'Worked with QA and support on production issues, took part in code reviews, and mentored junior developers.',
     ],
@@ -132,12 +132,13 @@ export const experience: Job[] = [
         stack: ['Laravel', 'React', 'CakePHP 3 (client API)', 'PHP', 'MySQL', 'REST / JSON', 'PHPUnit', 'GitHub Actions'],
       },
       {
-        name: 'Ticketing system',
-        role: 'Major contributor · React + Laravel',
+        name: 'Doovop',
+        role: 'Major contributor · ticketing & work management',
         what:
-          'A company-wide ticketing system where internal teams raise, track and resolve requests in one place. It is used daily by multiple internal teams.',
+          'The company’s ticketing and work-management platform. Every task and bug is managed in it, and client users raise their own tickets there too. It is used daily by multiple internal teams.',
         points: [
           'Major contributor to its development and deployment, across the React front end and the Laravel back end.',
+          'One place for internal tasks and bugs and for tickets raised by client users, with dashboards, reports and SLA tracking.',
           'Integrated an OpenAI API–powered chatbot that helps handle routine queries.',
         ],
         stack: ['React', 'Laravel', 'PHP', 'OpenAI API'],
