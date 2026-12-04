@@ -112,7 +112,7 @@ export const experience: Job[] = [
     points: [
       'Optimised reports over 1M+ monthly sales records, making them about 2× faster through query optimisation, indexing and caching.',
       'Designed a centralised SQL execution tool (TMS) that runs one query against every client company’s database, across multiple servers, in a single click, reducing manual errors.',
-      'Led development and deployment of a company-wide ticketing system used daily by multiple internal teams, and integrated an OpenAI API–powered chatbot to help handle routine queries.',
+      'Major contributor to the development and deployment of a company-wide ticketing system (React + Laravel) used daily by multiple internal teams, and integrated an OpenAI API–powered chatbot to help handle routine queries.',
       'Built and maintained REST APIs, implemented multi-factor authentication, and automated email workflows with cron jobs and event-based triggers.',
       'Worked with QA and support on production issues, took part in code reviews, and mentored junior developers.',
     ],
@@ -130,6 +130,17 @@ export const experience: Job[] = [
           'Built the release workflow in GitHub Actions: when a pull request merges to master, it brings the UAT, hotfix, enhancement and develop branches back in line with master, publishes a dated GitHub release with a changelog grouped by change type, and posts the release notes to the team’s Discord.',
         ],
         stack: ['Laravel', 'React', 'CakePHP 3 (client API)', 'PHP', 'MySQL', 'REST / JSON', 'PHPUnit', 'GitHub Actions'],
+      },
+      {
+        name: 'Ticketing system',
+        role: 'Major contributor · React + Laravel',
+        what:
+          'A company-wide ticketing system where internal teams raise, track and resolve requests in one place. It is used daily by multiple internal teams.',
+        points: [
+          'Major contributor to its development and deployment, across the React front end and the Laravel back end.',
+          'Integrated an OpenAI API–powered chatbot that helps handle routine queries.',
+        ],
+        stack: ['React', 'Laravel', 'PHP', 'OpenAI API'],
       },
       {
         name: 'TMS',
