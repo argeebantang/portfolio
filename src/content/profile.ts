@@ -210,7 +210,7 @@ export const projects: Project[] = [
   {
     slug: 'kitchen-erp',
     name: 'KitchenERP',
-    tagline: 'Production and inventory ERP for a food business with central kitchens and outlets.',
+    tagline: 'Centralised, real-time inventory and operations system for a multi-branch business: central kitchens supply outlets, with full audit trails.',
     period: 'Jun – Nov 2026',
     kind: 'Personal project · sole developer',
     stack: ['Next.js 15', 'React 19', 'TypeScript', 'PostgreSQL 16', 'Prisma', 'Redis', 'BullMQ', 'Claude API', 'Resend', 'QR codes', 'PWA', 'Tailwind CSS', 'Vitest', 'GitHub Actions', 'Docker'],
@@ -222,15 +222,15 @@ export const projects: Project[] = [
     ],
     links: [{ label: 'Source on GitHub', href: 'https://github.com/argeebantang/kitchen-erp' }],
     highlights: [
-      'Full flow from purchase request to outlet sale, with every stock change written as a ledger row tied to its source document.',
-      'Product conversions: unsold stock is turned into a new product through a conversion recipe, using the soonest-expiring lots first and carrying the original cost into the new product.',
-      'Costing and reports: every batch costed at that day’s ingredient prices with planned-vs-actual variance, a costing dashboard, and 7 reports that export to formatted Excel and PDF.',
-      'Seven AI features on the Claude API, including a natural-language assistant that runs SQL only through a read-only database role.',
-      'Notification bell and email notifications: the right people are told the moment something needs them, reminded if an approval waits over 24 hours, and emailed daily and weekly PDF reports.',
-      'QR-labelled transfers that outlets receive by scanning the label with a phone.',
+      'Centralised real-time inventory: stock per kitchen and outlet updates live, and every change is an append-only ledger row tied to the document that caused it.',
+      'Receiving and releasing: deliveries received against purchase orders, and transfers between locations counted on arrival, with any shortfall logged and valued.',
+      'Order processing and fulfilment: purchase requests to purchase orders, outlet stock requests fulfilled by transfers, and recipe-driven production and product conversions.',
+      'Item codes, lot and expiry tracking, and QR labels scanned with a phone camera. Stock is picked soonest-expiry first, and pending conversions reserve what they will use.',
+      'Executive dashboards and analytics: costing trends, 7 reports exported to Excel and PDF, a weekly management summary, and AI insights on the Claude API.',
+      'Access control and audit trails: 6 roles with separation of duties, a decision history on every approved document, and notifications by in-app bell and email.',
     ],
     overview:
-      'KitchenERP models a multi-branch food business where central kitchens (commissaries) buy raw materials and cook, and outlets sell finished goods (the example business is a Filipino roast-pork chain). It covers procurement, BOM-driven production, conversion of unsold products into new ones, lot tracking with expiry, kitchen-to-outlet transfers with QR labels and phone receiving, costing, approvals, reports, email notifications and scheduled jobs.',
+      'KitchenERP is a centralised inventory and operations system for a multi-branch food business: central kitchens (commissaries) buy raw materials and produce, and outlets sell (the example business is a Filipino roast-pork chain). It covers real-time inventory across locations, receiving and transfers with QR labels and phone scanning, purchasing, order fulfilment, recipe-driven production and product conversions, lot and expiry tracking, costing, dashboards and reports, notifications, and role-based access with audit trails.',
     problem:
       'A food business like this loses money in the gaps between steps: goods cooked from the wrong lot, stock moved twice, purchases approved by the person who requested them, and cost per kilo nobody can explain. The system has to keep stock exact under concurrent use, enforce who may approve what, and make cost and waste visible.',
     challenges: [
@@ -316,6 +316,7 @@ export const projects: Project[] = [
     limits: [
       'Runs locally and as a Docker image; a public demo deployment is still to do.',
       'Built for one business’s workflow. Multi-tenant support is out of scope.',
+      'Items are identified by code and QR label: there is no barcode scanning, no product variants (size, colour) and no bin-level warehouse locations yet.',
     ],
     shots: [
       { src: '/projects/kitchen-erp/procurement-approvals.png', alt: 'KitchenERP approvals inbox listing purchase requests, a conversion and production plans, oldest first, with approve and reject actions', width: 1440, height: 900, caption: 'Approvals inbox. On documents the signed-in user submitted, the actions are replaced by “another approver decides it”.' },
