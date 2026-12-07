@@ -31,7 +31,7 @@ export const hero = {
 
 export const about = [
   'I spent four years in technical support at Philam Life AIA before moving into development in 2020. From 2020 to September 2026 I was a software developer at Trade Dynamics Consulting International, where I built and maintained production web applications and internal business systems: report optimisation, an internal SQL execution tool, a company-wide ticketing system, APIs, MFA and automated email workflows.',
-  'The support years shaped how I build: I care about what happens after the deploy — clear error states, audit trails, and code someone else can debug at 2 a.m. My personal projects below are where you can see that directly, because the code is mine to show.',
+  'The support years shaped how I build: I care about what happens after the deploy — clear error states, audit trails, and code someone else can debug at 2 a.m. The personal projects below show that in practice.',
 ]
 
 export type SkillGroup = { label: string; items: string[]; evidence: string; icon: 'server' | 'layout' | 'database' | 'cloud' | 'plug' | 'shield' }
