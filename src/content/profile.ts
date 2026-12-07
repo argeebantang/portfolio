@@ -18,23 +18,15 @@ export const site = {
   githubHandle: 'argeebantang',
   resumePath: '/argee-bantang-resume.pdf',
   description:
-    'Full-stack developer with six years of professional experience building production web applications in PHP/Laravel and TypeScript/Next.js. Case studies with verifiable engineering detail.',
+    'Full-stack developer with five years of professional experience building production web applications in PHP/Laravel and TypeScript/Next.js. Case studies with verifiable engineering detail.',
 } as const
 
 export const hero = {
   /** Rendered as: before + <em>emphasis</em> + after */
   headline: { before: 'I build business systems that ', emphasis: 'hold up', after: ' in production.' },
   summary:
-    'Full-stack developer with six years of professional experience in PHP/Laravel and TypeScript/Next.js — reporting, internal tools, APIs and integrations. Looking for a mid-level full-stack or software engineering role.',
+    'Full-stack developer with five years of professional experience in PHP/Laravel and TypeScript/Next.js — reporting, internal tools, APIs and integrations. Looking for a mid-level full-stack or software engineering role.',
 }
-
-/** Headline numbers. Each one is verified (personal projects) or confirmed by Argee (résumé). */
-export const heroStats = [
-  { value: '6', unit: 'yrs', label: 'professional full-stack development' },
-  { value: '2×', unit: '', label: 'faster reports over 1M+ monthly sales records' },
-  { value: '253', unit: '', label: 'automated tests passing in KitchenERP CI' },
-  { value: '45', unit: 'PRs', label: 'pull requests merged over KitchenERP’s 12-week build' },
-]
 
 
 export const about = [
@@ -49,7 +41,7 @@ export const skills: SkillGroup[] = [
   {
     label: 'Backend', icon: 'server',
     items: ['PHP', 'Laravel', 'CakePHP', 'CodeIgniter', 'Node.js', 'TypeScript', 'REST APIs', 'Service / repository layering'],
-    evidence: 'Trade Dynamics (6 years, incl. the Engagia API and TMS), Insurance Tracker API, KitchenERP',
+    evidence: 'Trade Dynamics (incl. the Engagia API and TMS), Insurance Tracker API, KitchenERP',
   },
   {
     label: 'Frontend', icon: 'layout',

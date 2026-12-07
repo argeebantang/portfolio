@@ -1,8 +1,7 @@
 import Link from 'next/link'
-import { about, education, experience, hero, heroStats, projects, site, skills, type Project } from '@/content/profile'
+import { about, education, experience, hero, projects, site, skills, type Project } from '@/content/profile'
 import { BrowserFrame, ButtonLink, Container, Em, PhoneFrame, Section, TagList } from '@/components/ui'
 import { Icon } from '@/components/icons'
-import { TerminalCard } from '@/components/terminal-card'
 import { CopyEmail } from '@/components/copy-email'
 
 
@@ -29,7 +28,7 @@ function Hero() {
       <div aria-hidden className="glow absolute -right-32 top-1/3 h-[28rem] w-[28rem] opacity-20" />
 
       <Container className="relative pb-16 pt-32 sm:pt-40">
-        <div className="grid items-center gap-14 lg:grid-cols-[1.25fr_1fr]">
+        <div className="max-w-4xl pb-8">
           <div>
             <p className="inline-flex items-center gap-2 rounded-full border border-ink-line bg-white/[0.04] px-3 py-1 font-mono text-xs text-ink-muted">
               <Icon name="pin" className="h-3.5 w-3.5 text-accent" />
@@ -45,22 +44,7 @@ function Hero() {
               <ButtonLink href={site.github} variant="ghostDark" external icon="arrowUpRight">GitHub</ButtonLink>
             </div>
           </div>
-          <TerminalCard />
         </div>
-
-        <dl className="mt-20 grid grid-cols-2 border-t border-ink-line lg:grid-cols-4">
-          {heroStats.map((s, i) => (
-            <div key={s.label} className={`py-7 pr-6 ${i % 2 === 1 ? 'pl-6 border-l border-ink-line' : ''} ${i >= 2 ? 'border-t border-ink-line lg:border-t-0' : ''} ${i === 2 ? 'lg:border-l lg:pl-6' : ''}`}>
-              <dt className="sr-only">{s.label}</dt>
-              <dd>
-                <span className="block text-4xl font-semibold tracking-tight sm:text-5xl">
-                  {s.value}{s.unit && <span className="ml-1 font-serif text-2xl italic font-normal text-accent sm:text-3xl">{s.unit}</span>}
-                </span>
-                <span className="mt-2 block text-sm text-ink-muted">{s.label}</span>
-              </dd>
-            </div>
-          ))}
-        </dl>
       </Container>
     </section>
   )
@@ -105,7 +89,7 @@ function About() {
 function Skills() {
   return (
     <Section id="skills" index="02" eyebrow="Skills" title={<>Tools I’ve built <Em>real things</Em> with.</>}
-      intro="Grouped by what they’re for, with where you can see each one used. Nothing here is listed just to fill a keyword search.">
+      intro="Grouped by what they’re for. Nothing here is listed just to fill a keyword search.">
       <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {skills.map(group => (
           <li key={group.label} className="group flex flex-col rounded-3xl border border-line bg-surface p-6 transition-all duration-300 hover:-translate-y-1 hover:border-fg/20 hover:shadow-[0_20px_50px_-25px_rgba(0,0,0,0.25)]">
@@ -116,10 +100,6 @@ function Skills() {
               <h3 className="text-lg font-semibold">{group.label}</h3>
             </div>
             <div className="mt-5"><TagList items={group.items} label={`${group.label} skills`} /></div>
-            <div className="min-h-6 flex-1" aria-hidden />
-            <p className="border-t border-line pt-4 text-sm text-muted">
-              <span className="font-medium text-fg">Used in</span> · {group.evidence}
-            </p>
           </li>
         ))}
       </ul>
@@ -131,7 +111,7 @@ function Skills() {
 
 function Experience() {
   return (
-    <Section id="experience" index="03" eyebrow="Experience" title={<>Six years building <Em>production</Em> systems.</>}>
+    <Section id="experience" index="03" eyebrow="Experience" title={<>Five years building <Em>production</Em> systems.</>}>
       <ol className="relative space-y-6">
         {experience.map((job, i) => (
           <li key={job.company} className="rounded-3xl border border-line bg-surface p-6 sm:p-9">
