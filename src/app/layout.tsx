@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
   title: { default: `${site.name} — ${site.role}`, template: `%s — ${site.name}` },
   description: site.description,
-  authors: [{ name: site.name, url: site.github }],
+  authors: [{ name: site.name }],
   alternates: { canonical: '/' },
   openGraph: {
     type: 'website',
@@ -40,7 +40,6 @@ const personJsonLd = {
   jobTitle: site.role,
   email: `mailto:${site.email}`,
   url: siteUrl(),
-  sameAs: [site.github],
   address: { '@type': 'PostalAddress', addressLocality: 'Quezon City', addressCountry: 'PH' },
 }
 

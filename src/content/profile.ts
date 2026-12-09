@@ -14,18 +14,16 @@ export const site = {
   role: 'Full-Stack Developer',
   location: 'Quezon City, Philippines',
   email: 'bantangargee@gmail.com',
-  github: 'https://github.com/argeebantang',
-  githubHandle: 'argeebantang',
   resumePath: '/argee-bantang-resume.pdf',
   description:
-    'Full-stack developer with five years of professional experience building production web applications in PHP/Laravel and TypeScript/Next.js. Case studies with verifiable engineering detail.',
+    'Full-stack developer with five years of professional experience building production web applications in PHP/Laravel and React/Node.js. Case studies with verifiable engineering detail.',
 } as const
 
 export const hero = {
   /** Rendered as: before + <em>emphasis</em> + after */
   headline: { before: 'I build business systems that ', emphasis: 'hold up', after: ' in production.' },
   summary:
-    'Full-stack developer with five years of professional experience in PHP/Laravel and TypeScript/Next.js — reporting, internal tools, APIs and integrations. Looking for a mid-level full-stack or software engineering role.',
+    'Full-stack developer with five years of professional experience in PHP/Laravel and React/Node.js — reporting, internal tools, APIs and integrations. Looking for a mid-level full-stack or software engineering role.',
 }
 
 
@@ -185,7 +183,8 @@ export const education = {
 
 export type Shot = { src: string; alt: string; width: number; height: number; caption: string }
 export type Decision = { title: string; body: string }
-export type Link = { label: string; href: string }
+/** note: short line shown under the project's buttons, e.g. a caveat about a demo */
+export type Link = { label: string; href: string; note?: string }
 
 export type Project = {
   slug: string
@@ -224,7 +223,11 @@ export const projects: Project[] = [
       { value: '6', label: 'roles with separation of duties' },
       { value: '152', label: 'commits over 12 planned weeks' },
     ],
-    links: [{ label: 'Source on GitHub', href: 'https://github.com/argeebantang/kitchen-erp' }],
+    links: [{
+      label: 'Live demo',
+      href: 'https://kitchenerp-argee.eastasia.cloudapp.azure.com/',
+      note: 'The AI features are switched off on the demo to save on API costs. Email me if you’d like them turned on.',
+    }],
     highlights: [
       'Centralised real-time inventory: stock per kitchen and outlet updates live, and every change is an append-only ledger row tied to the document that caused it.',
       'Receiving and releasing: deliveries received against purchase orders, and transfers between locations counted on arrival, with any shortfall logged and valued.',
@@ -318,10 +321,9 @@ export const projects: Project[] = [
       '253 automated tests (166 unit, 87 integration against real PostgreSQL and Redis). I ran the full suite locally while preparing this page: all 253 passed.',
       'Concurrency tests fire two approvals of the same document simultaneously and assert stock moves exactly once.',
       'Merging is blocked until CI (typecheck, lint, build, tests) passes.',
-      'Not yet deployed publicly, so there are no user or performance metrics to report.',
+      'The live demo has no real users yet, so there are no user or performance metrics to report.',
     ],
     limits: [
-      'Runs locally and as a Docker image; a public demo deployment is still to do.',
       'Built for one business’s workflow. Multi-tenant support is out of scope.',
       'Items are identified by code and QR label: there is no barcode scanning, no product variants (size, colour) and no bin-level warehouse locations yet.',
     ],

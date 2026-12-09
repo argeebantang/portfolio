@@ -85,6 +85,16 @@ export function ButtonLink({ href, children, variant = 'primary', download, exte
 }
 
 /** Inline markdown-lite: `code` spans only. Keeps content strings plain. */
+/** Highlighted caveat, e.g. under a project's demo button. For dark sections. */
+export function Notice({ children }: { children: ReactNode }) {
+  return (
+    <p className="mt-4 flex max-w-2xl gap-3 rounded-xl border border-amber-400/40 bg-amber-400/10 px-4 py-3 text-sm leading-relaxed text-pretty text-amber-100">
+      <Icon name="alert" className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" />
+      <span>{children}</span>
+    </p>
+  )
+}
+
 export function Rich({ text }: { text: string }) {
   const parts = text.split(/(`[^`]+`)/g)
   return <>{parts.map((p, i) => (p.startsWith('`') ? <code key={i}>{p.slice(1, -1)}</code> : p))}</>

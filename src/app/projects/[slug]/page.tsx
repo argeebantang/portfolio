@@ -3,7 +3,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getProject, projects } from '@/content/profile'
-import { BrowserFrame, ButtonLink, Container, PhoneFrame, Rich, TagList } from '@/components/ui'
+import { BrowserFrame, ButtonLink, Container, Notice, PhoneFrame, Rich, TagList } from '@/components/ui'
 import { Icon } from '@/components/icons'
 
 type Params = { params: Promise<{ slug: string }> }
@@ -72,13 +72,12 @@ export default async function CaseStudy({ params }: Params) {
           <p className="mt-5 max-w-2xl text-pretty text-xl text-ink-muted">{p.tagline}</p>
           <div className="mt-8 max-w-3xl"><TagList items={p.stack} label="Technologies" tone="dark" /></div>
           <div className="mt-8 flex flex-wrap gap-3">
-            {p.links.map(l => <ButtonLink key={l.href} href={l.href} variant="accent" external icon="github">{l.label}</ButtonLink>)}
-            {p.links.length === 0 && (
-              <span className="inline-flex items-center gap-2 rounded-full border border-dashed border-ink-line px-4 py-2.5 text-sm text-ink-muted">
-                <Icon name="lock" className="h-4 w-4" /> Private repositories, code available to walk through on request
-              </span>
-            )}
+            {p.links.map(l => <ButtonLink key={l.href} href={l.href} variant="accent" external icon="arrowUpRight">{l.label}</ButtonLink>)}
+            <span className="inline-flex items-center gap-2 rounded-full border border-dashed border-ink-line px-4 py-2.5 text-sm text-ink-muted">
+              <Icon name="lock" className="h-4 w-4" /> Private repositories, code available to walk through on request
+            </span>
           </div>
+          {p.links.map(l => l.note && <Notice key={l.href}>{l.note}</Notice>)}
 
           <dl className="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-ink-line bg-ink-line lg:grid-cols-4">
             {p.facts.map(f => (

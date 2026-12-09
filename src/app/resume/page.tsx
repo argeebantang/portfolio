@@ -24,8 +24,7 @@ export default function Resume() {
         <h1 className="text-3xl font-semibold tracking-tight">{site.name}</h1>
         <p className="mt-1 text-lg">{site.role}</p>
         <p className="mt-2 text-sm text-muted">
-          {site.location} · <a className="underline" href={`mailto:${site.email}`}>{site.email}</a> ·{' '}
-          <a className="underline" href={site.github}>github.com/{site.githubHandle}</a>
+          {site.location} · <a className="underline" href={`mailto:${site.email}`}>{site.email}</a>
         </p>
       </header>
 

@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { about, education, experience, hero, projects, site, skills, type Project } from '@/content/profile'
-import { BrowserFrame, ButtonLink, Container, Em, PhoneFrame, Section, TagList } from '@/components/ui'
+import { BrowserFrame, ButtonLink, Container, Em, Notice, PhoneFrame, Section, TagList } from '@/components/ui'
 import { Icon } from '@/components/icons'
 import { CopyEmail } from '@/components/copy-email'
 
@@ -41,7 +41,6 @@ function Hero() {
             <div className="mt-9 flex flex-wrap gap-3">
               <ButtonLink href="#projects" variant="accent" icon="arrowRight">See the case studies</ButtonLink>
               <ButtonLink href={site.resumePath} variant="ghostDark" download icon="download">Résumé</ButtonLink>
-              <ButtonLink href={site.github} variant="ghostDark" external icon="arrowUpRight">GitHub</ButtonLink>
             </div>
           </div>
         </div>
@@ -228,13 +227,12 @@ function ProjectFeature({ project: p, reverse }: { project: Project; reverse: bo
 
           <div className="mt-8 flex flex-wrap gap-3 pt-2 lg:mt-auto lg:pt-8">
             <ButtonLink href={`/projects/${p.slug}`} variant="accent" icon="arrowRight">Read the case study</ButtonLink>
-            {p.links.map(l => <ButtonLink key={l.href} href={l.href} variant="ghostDark" external icon="github">{l.label}</ButtonLink>)}
-            {p.links.length === 0 && (
-              <span className="inline-flex items-center gap-2 rounded-full border border-dashed border-ink-line px-4 py-2.5 text-sm text-ink-muted">
-                <Icon name="lock" className="h-4 w-4" /> Private repositories
-              </span>
-            )}
+            {p.links.map(l => <ButtonLink key={l.href} href={l.href} variant="ghostDark" external icon="arrowUpRight">{l.label}</ButtonLink>)}
+            <span className="inline-flex items-center gap-2 rounded-full border border-dashed border-ink-line px-4 py-2.5 text-sm text-ink-muted">
+              <Icon name="lock" className="h-4 w-4" /> Private repositories
+            </span>
           </div>
+          {p.links.map(l => l.note && <Notice key={l.href}>{l.note}</Notice>)}
         </div>
 
         <div className={`relative flex items-center justify-center overflow-hidden border-ink-line bg-ink-3 p-6 sm:p-10 ${reverse ? 'lg:order-1 lg:border-r' : 'lg:border-l'} border-t lg:border-t-0`}>
@@ -283,7 +281,6 @@ function Contact() {
             <div className="mt-10 flex flex-wrap gap-3">
               <ButtonLink href={`mailto:${site.email}`} variant="accent" icon="mail">Email me</ButtonLink>
               <CopyEmail email={site.email} />
-              <ButtonLink href={site.github} variant="ghostDark" external icon="github">GitHub</ButtonLink>
               <ButtonLink href={site.resumePath} variant="ghostDark" download icon="download">Résumé (PDF)</ButtonLink>
               <ButtonLink href="/resume" variant="ghostDark" icon="arrowRight">Web résumé</ButtonLink>
             </div>

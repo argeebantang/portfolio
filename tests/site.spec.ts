@@ -136,7 +136,7 @@ test('mobile menu closes after choosing a section', async ({ page, isMobile }) =
 
 test('external project links are live', async ({ request }) => {
   test.skip(!!process.env.SKIP_EXTERNAL, 'external checks disabled')
-  const external = [site.github, ...projects.flatMap(p => p.links.map(l => l.href))]
+  const external = [...projects.flatMap(p => p.links.map(l => l.href))]
   for (const url of external) {
     const res = await request.get(url, { maxRedirects: 5 })
     expect(res.status(), url).toBe(200)
