@@ -6,7 +6,8 @@
  * - Professional-experience facts come from the resume and must be ones Argee can
  *   explain in an interview. No code, screenshots or internal architecture from
  *   employer systems.
- * - No phone number or street address on the public site.
+ * - Phone number on the résumé only (/resume and its PDF; owner, 2026-12-10).
+ *   No street address on the public site.
  */
 
 export const site = {
@@ -14,6 +15,10 @@ export const site = {
   role: 'Full-Stack Developer',
   location: 'Quezon City, Philippines',
   email: 'bantangargee@gmail.com',
+  /** Shown on the résumé only, not the rest of the site. */
+  phone: '0905 047 1326',
+  /** The production address, as printed on the résumé. */
+  url: 'https://portfolio-argee-bantang.vercel.app',
   resumePath: '/argee-bantang-resume.pdf',
   description:
     'Full-stack developer with five years of professional experience building production web applications in PHP/Laravel and React/Node.js. Case studies with verifiable engineering detail.',
@@ -23,7 +28,7 @@ export const hero = {
   /** Rendered as: before + <em>emphasis</em> + after */
   headline: { before: 'I build business systems that ', emphasis: 'hold up', after: ' in production.' },
   summary:
-    'Full-stack developer with five years of professional experience in PHP/Laravel and React/Node.js — reporting, internal tools, APIs and integrations. Looking for a mid-level full-stack or software engineering role.',
+    'Full-stack developer with five years of experience building production business systems in PHP/Laravel and React/Node.js. I build features end to end — data model, API, UI, and CI/CD on Docker and AWS — and I’ve shipped AI features on the OpenAI and Claude APIs, both at work and in my own products.',
 }
 
 
@@ -32,7 +37,7 @@ export const about = [
   'The support years shaped how I build: I care about what happens after the deploy — clear error states, audit trails, and code someone else can debug at 2 a.m. The personal projects below show that in practice.',
 ]
 
-export type SkillGroup = { label: string; items: string[]; evidence: string; icon: 'server' | 'layout' | 'database' | 'cloud' | 'plug' | 'shield' }
+export type SkillGroup = { label: string; items: string[]; evidence: string; icon: 'server' | 'layout' | 'database' | 'cloud' | 'plug' | 'shield' | 'lock' }
 
 /** Only skills used in the work below. `evidence` says where. */
 export const skills: SkillGroup[] = [
@@ -52,13 +57,18 @@ export const skills: SkillGroup[] = [
     evidence: 'Report optimisation at Trade Dynamics, KitchenERP concurrency tests',
   },
   {
+    label: 'Auth & Security', icon: 'lock',
+    items: ['JWT', 'bcrypt', 'custom sessions', 'RBAC', 'MFA', 'Zod validation'],
+    evidence: 'MFA at Trade Dynamics. KitchenERP: JWT sessions, bcrypt passwords, 6-role access control in middleware, Zod on every API route',
+  },
+  {
     label: 'Infrastructure & CI/CD', icon: 'cloud',
-    items: ['CI/CD pipelines', 'GitHub Actions', 'Docker', 'AWS (EC2, ECR, RDS, S3, CloudFront)', 'Redis & BullMQ', 'Cron / schedulers'],
+    items: ['Git', 'GitHub', 'GitHub Actions', 'CI/CD pipelines', 'Docker', 'AWS (EC2, ECR, RDS, S3, CloudFront)', 'Redis & BullMQ', 'Cron / schedulers'],
     evidence: 'Engagia release workflow at Trade Dynamics. Insurance Tracker: GitHub Actions builds to ECR and deploys to EC2 and S3/CloudFront. KitchenERP: tests run in CI on every PR',
   },
   {
     label: 'Integrations', icon: 'plug',
-    items: ['Google Maps API', 'OpenAI API', 'Claude API', 'Firebase Cloud Messaging', 'Transactional email (Resend)', 'QR labels & camera scanning', 'MFA', 'Stripe (learning)'],
+    items: ['Google Maps API', 'OpenAI API', 'Claude API', 'Firebase Cloud Messaging', 'Transactional email (Resend)', 'QR labels & camera scanning', 'Stripe (learning)'],
     evidence: 'Engagia client integration API, Google Maps in BoxTrakker, ticketing chatbot, KitchenERP email & QR, push reminders',
   },
   {
@@ -100,6 +110,7 @@ export const experience: Job[] = [
     highlights: ['2× faster reports', '1M+ monthly records', 'Client integration API', 'Release automation (CI/CD)', 'Doovop ticketing & SLA', 'OpenAI chatbot', 'Google Maps API', 'MFA', 'Mentoring'],
     summary: 'Developed, maintained, enhanced and troubleshot production web applications and internal business systems.',
     points: [
+      'Contributed to the development and maintenance of Engagia, a Sales Force Automation (SFA) platform supporting sales operations and business workflows.',
       'Optimised reports over 1M+ monthly sales records, making them about 2× faster through query optimisation, indexing and caching.',
       'Designed a centralised SQL execution tool (TMS) that runs one query against every client company’s database, across multiple servers, in a single click, reducing manual errors.',
       'Major contributor to the development and deployment of Doovop, the company-wide ticketing and work-management platform (React + Laravel) used daily by internal teams and by clients, and integrated an OpenAI API–powered chatbot to help handle routine queries.',

@@ -4,9 +4,11 @@ import { projects, site } from '../src/content/profile'
 
 const pages = ['/', ...projects.map(p => `/projects/${p.slug}`), '/resume']
 
+/** The phone number: on the résumé only (owner, 2026-12-10), never on the other pages. */
+const phone = /0905\s?047\s?1326/
+
 /** Things that must never appear on the public site. */
 const forbidden = [
-  /0905\s?047\s?1326/, // phone number from the résumé
   /tandang sora/i, // street-level address
   /\b\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\b/, // IP addresses
   /rds\.amazonaws\.com/i,
@@ -83,6 +85,7 @@ for (const path of pages) {
       await page.goto(path)
       const html = await page.content()
       for (const pattern of forbidden) expect(html, String(pattern)).not.toMatch(pattern)
+      if (path !== '/resume') expect(html, 'phone number outside the résumé').not.toMatch(phone)
     })
   })
 }

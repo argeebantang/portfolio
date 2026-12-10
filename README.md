@@ -26,7 +26,7 @@ npm run build && npm start
 
 - Personal-project claims must be checkable in that project's code or git history. Numbers on the site were verified on 3 Dec 2026 (KitchenERP: 253 tests run and passing, 39 Prisma models, 41 migrations, 152 commits, 45 merged PRs; Insurance Tracker: 46 + 64 commits).
 - Employer work comes from the résumé and Argee's own account. Engagia and BoxTrakker may be named (Argee confirmed this) and described in words, but never with code, screenshots, client names, hostnames or internal URLs. The QA suite fails on known employer hostnames, client names and private repo names.
-- No phone number or street address anywhere public. The QA suite fails if one appears.
+- Phone number on the résumé only (`/resume` and its PDF); no street address anywhere public. The QA suite fails if either appears where it should not.
 - KitchenERP screenshots use its fictional seed data. Insurance Tracker screenshots are the real PWA running against sample records, with the hard-coded account name masked.
 
 ## Update the résumé PDF
