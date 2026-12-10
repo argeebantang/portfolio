@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Unlisted page: not linked from the site and not in the sitemap. Served at /kitchenerp-demo-guide (see next.config.ts). -->
+<meta name="robots" content="noindex, nofollow">
+<title>KitchenERP technical demo guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+/*
+VOICE: presenter's notes for engineers: decision, reason, trade-off; plain and exact.
+IDEA: the kitchen ticket rail; each agenda block is a ticket clipped to the rail.
+PICTURE: the live deployment drawn large in the hero: browser, VM with its four containers, managed services.
+COLOUR and TYPE: banana-leaf green field, ticket-paper white, the app's own orange as accent; Archivo 800 + Source Sans 3.
+LAYOUT: hero diagram; sticky section links; ticket rail; tables for decisions; a pipeline strip; cards for gaps.
+*/
+:root{color-scheme:light dark;--bg:light-dark(#f6f4ef,#121714);--ink:light-dark(#1b1f1c,#e9ece8);--mute:light-dark(#5d655f,#a3aca5);--leaf:light-dark(#1d4a32,#0f2a1c);--leaf2:light-dark(#2f6b49,#2a5a3f);--paper:light-dark(#ffffff,#1b221d);--line:light-dark(#e2ded4,#2c352f);--or:#ea580c;--warn:light-dark(#fff3e6,#2e2015)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-weight:800;font-size:clamp(34px,5vw,50px)}h2{font-weight:800;font-size:clamp(26px,3.4vw,34px);margin-bottom:.4em}h3{font-weight:800;font-size:19px}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}.tight{padding-top:0}
+.hero{background:var(--leaf);color:#f3f6f2}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,48px);align-items:center}
+.hero p{color:#cfdcd3;max-width:60ch}
+.stats{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:16px}
+.stats div{font-size:14px;color:#cfdcd3}.stats b{display:block;font:800 26px/1.1 Archivo,sans-serif;color:#fff}
+.fig svg{width:100%;height:auto;display:block}
+.arch-list{display:none;padding-left:1.3em;color:#dfe8e2}
+nav.scroll{position:sticky;top:0;z-index:5;display:flex;gap:6px;padding:10px max(5vw,16px);background:var(--paper);border-bottom:1px solid var(--line);overflow-x:auto}
+nav.scroll a{flex:none;padding:10px 14px;border-radius:999px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;min-height:44px;display:flex;align-items:center}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--bg);outline:2px solid var(--or);outline-offset:-2px}
+.lead{color:var(--mute);max-width:72ch;margin:0 0 22px}
+.alert{background:var(--warn);border:1px solid light-dark(#f6c9a6,#5a3a22);border-radius:12px;padding:16px 20px;margin-bottom:12px}
+.alert h3{margin-bottom:4px}.alert p{margin:.3em 0}
+.rail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;border-top:6px solid var(--leaf2);padding-top:22px}
+.ticket{background:var(--paper);border:1px solid var(--line);border-radius:4px 4px 12px 12px;padding:16px 18px;box-shadow:0 8px 18px -14px #0005;position:relative}
+.ticket::before{content:"";position:absolute;top:-14px;left:50%;width:34px;height:14px;margin-left:-17px;background:var(--leaf2);border-radius:3px 3px 0 0}
+.ticket ul{margin:6px 0 0;padding-left:1.2em}.ticket li{margin:.2em 0}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px;font-size:14px}
+.chip{padding:2px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--line);white-space:nowrap}
+.chip.t{background:var(--or);color:#fff;border-color:var(--or)}
+.say{border-left:3px solid var(--or);padding:2px 0 2px 12px;margin:10px 0 0;font-style:italic}
+table{width:100%;border-collapse:collapse;background:var(--paper);border:1px solid var(--line)}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-family:Archivo,sans-serif;font-size:14px;background:var(--bg)}
+td:first-child{font-weight:600}
+code{font-size:.9em;background:var(--bg);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.pipe{display:flex;flex-wrap:wrap;gap:0;counter-reset:s;margin:8px 0 18px}
+.step{flex:1 1 140px;background:var(--paper);border:1px solid var(--line);padding:12px 14px 12px 14px;position:relative;margin:0 -1px -1px 0}
+.step b{display:block;font-family:Archivo,sans-serif}.step span{font-size:14px;color:var(--mute)}
+.step.ci{border-top:4px solid var(--leaf2)}.step.cd{border-top:4px solid var(--or)}
+.legend{font-size:14px;color:var(--mute);margin:-6px 0 18px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 20px}
+.card ul{margin:.4em 0 0;padding-left:1.2em}.card li{margin:.25em 0}.card p{margin:.4em 0}
+details{background:var(--paper);border:1px solid var(--line);border-radius:10px;margin-bottom:8px}
+summary{cursor:pointer;padding:12px 18px;font-weight:600;min-height:44px;display:flex;align-items:center}
+summary:focus-visible{outline:2px solid var(--or)}
+details p{margin:0;padding:0 18px 14px}
+footer{color:var(--mute);font-size:14px;margin-top:20px}
+@media(max-width:1000px){.rail{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}nav.scroll{position:static}}
+@media(max-width:600px){.fig{display:none}.arch-list{display:block}.rail{grid-template-columns:minmax(0,1fr)}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:600;white-space:normal}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.flow{stroke-dasharray:6 7;animation:run 1.4s linear infinite}@keyframes run{to{stroke-dashoffset:-26}}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <h1>KitchenERP: the technical demo</h1>
+      <p>A production and inventory ERP for a lechon business with several commissaries and outlets. Purchasing, recipe-based production, lot and expiry tracking, transfers, costing and approvals, with seven AI features on top. It is one Next.js app, one background worker and PostgreSQL, deployed on Azure with a one-command deploy and rollback.</p>
+      <div class="stats">
+        <div><b>39</b>database models</div><div><b>41</b>tracked migrations</div><div><b>186</b>automated tests</div><div><b>67 s</b>to redeploy</div>
+      </div>
+    </div>
+    <div class="fig">
+      <svg viewBox="0 0 680 430" role="img" aria-labelledby="at">
+        <title id="at">Browser to Caddy on an Azure VM running app, worker and Redis, with managed Postgres, a container registry, Claude API and Resend outside</title>
+        <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffb17d"/></marker></defs>
+        <rect x="172" y="22" width="336" height="390" rx="16" fill="#0e2b1c" stroke="#3d7a56" stroke-width="2" stroke-dasharray="7 6"/>
+        <text x="186" y="46" font-family="Archivo,sans-serif" font-size="13" fill="#9fc3ad">Azure VM · B2ats v2 · Ubuntu 24.04 · Docker Compose</text>
+        <g stroke="#ffb17d" stroke-width="2.5" fill="none">
+          <path class="flow" d="M128 230 H192" marker-end="url(#ah)"/>
+          <path class="flow" d="M302 216 C322 190 322 150 346 142" marker-end="url(#ah)"/>
+          <path class="flow" d="M413 170 V202" marker-end="url(#ah)"/>
+          <path class="flow" d="M413 318 V286" marker-end="url(#ah)"/>
+          <path class="flow" d="M480 140 H540" marker-end="url(#ah)"/>
+          <path class="flow" d="M480 334 C510 334 510 175 540 168" marker-end="url(#ah)"/>
+          <path class="flow" d="M480 345 C515 345 515 262 540 258" marker-end="url(#ah)"/>
+          <path class="flow" d="M480 356 H540" marker-end="url(#ah)"/>
+        </g>
+        <path d="M540 66 C470 66 470 84 440 100" stroke="#9fc3ad" stroke-width="2" stroke-dasharray="3 5" fill="none" marker-end="url(#ah)"/>
+        <g font-family="Archivo,sans-serif" text-anchor="middle">
+          <g><rect x="12" y="200" width="116" height="60" rx="12" fill="#f8faf7"/><text x="70" y="226" font-weight="800" font-size="15" fill="#1b1f1c">Browser</text><text x="70" y="244" font-size="12" fill="#45504a">or installed PWA</text></g>
+          <g><rect x="192" y="200" width="110" height="60" rx="12" fill="#f8faf7"/><rect x="192" y="200" width="110" height="9" rx="4" fill="#ea580c"/><text x="247" y="230" font-weight="800" font-size="15" fill="#1b1f1c">Caddy</text><text x="247" y="247" font-size="12" fill="#45504a">HTTPS 443</text></g>
+          <g><rect x="346" y="112" width="134" height="58" rx="12" fill="#f8faf7"/><rect x="346" y="112" width="134" height="9" rx="4" fill="#ea580c"/><text x="413" y="141" font-weight="800" font-size="15" fill="#1b1f1c">app</text><text x="413" y="158" font-size="12" fill="#45504a">Next.js UI + API</text></g>
+          <g><rect x="346" y="202" width="134" height="58" rx="12" fill="#f8faf7"/><text x="413" y="230" font-weight="800" font-size="15" fill="#1b1f1c">redis</text><text x="413" y="247" font-size="12" fill="#45504a">queues, pub/sub</text></g>
+          <g><rect x="346" y="318" width="134" height="58" rx="12" fill="#f8faf7"/><rect x="346" y="318" width="134" height="9" rx="4" fill="#ea580c"/><text x="413" y="347" font-weight="800" font-size="15" fill="#1b1f1c">worker</text><text x="413" y="364" font-size="12" fill="#45504a">BullMQ, schedules</text></g>
+          <g fill="#2f6b49"><rect x="540" y="40" width="132" height="52" rx="12"/><rect x="540" y="116" width="132" height="62" rx="12"/><rect x="540" y="232" width="132" height="52" rx="12"/><rect x="540" y="330" width="132" height="52" rx="12"/></g>
+          <g fill="#f3f6f2"><text x="606" y="63" font-weight="800" font-size="14">Container</text><text x="606" y="80" font-size="12">registry (ACR)</text>
+          <text x="606" y="142" font-weight="800" font-size="14">PostgreSQL 16</text><text x="606" y="159" font-size="12">managed, TLS</text>
+          <text x="606" y="255" font-weight="800" font-size="14">Claude API</text><text x="606" y="272" font-size="12">KitchenAI</text>
+          <text x="606" y="353" font-weight="800" font-size="14">Resend</text><text x="606" y="370" font-size="12">email</text></g>
+        </g>
+      </svg>
+    </div>
+    <ol class="arch-list">
+      <li>Browser → Caddy (HTTPS) on one Azure VM.</li>
+      <li>Caddy → app (Next.js: pages and API). App and worker share Redis for queues and live updates.</li>
+      <li>Both talk to managed PostgreSQL over TLS. The worker calls the Claude API and Resend.</li>
+      <li>The VM pulls images from Azure Container Registry with its own identity.</li>
+    </ol>
+  </div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+  <a href="#before">Before the demo</a><a href="#agenda">Agenda</a><a href="#decisions">Decisions</a><a href="#pipeline">CI/CD</a><a href="#ops">Operations</a><a href="#gaps">Gaps and risks</a><a href="#incidents">Incidents</a><a href="#questions">Questions</a><a href="#learn">Prepare</a>
+</nav>
+
+<main>
+<section class="band" id="before"><div class="wrap">
+  <h2>Fix two things before the demo</h2>
+  <div class="two">
+    <div class="alert"><h3>The sample data ends on 7 December</h3><p>Cooked goods last 2 to 4 days, so most live stock now shows as expired and today's figures are empty. Reload the 90-day history on the server the day before. It takes about a minute and replaces only the sample rows. Give me the date and I'll run it.</p></div>
+    <div class="alert"><h3>The demo Branch Manager has no branch</h3><p>Pedro Branch sees "You don't manage a branch yet". As Admin, go to Master Data → Branches → Makati Outlet and set him as manager.</p></div>
+  </div>
+</div></section>
+
+<section class="band tight" id="agenda"><div class="wrap">
+  <h2>A 45-minute agenda</h2>
+  <p class="lead">The PM cares about scope, progress, risk and what comes next. DevOps cares about how it runs, ships, fails and recovers. Keep the product part short, then spend most of the time on decisions and operations.</p>
+  <div class="rail">
+    <article class="ticket"><h3>1. The problem</h3><div class="meta"><span class="chip t">3 min</span></div>
+      <ul><li>Commissaries cook. Outlets only sell, and send unsold goods back to be converted.</li><li>The goal: every kilo and peso traced, every step approved.</li></ul>
+      <p class="say">"Spreadsheets couldn't tell them what a batch really cost or where stock went missing."</p></article>
+    <article class="ticket"><h3>2. Product in 10 minutes</h3><div class="meta"><span class="chip t">10 min</span><span class="chip">live site</span></div>
+      <ul><li>Admin: Dashboard, then ask KitchenAI a question. Open "How I got this" to show the SQL.</li><li>Production: Plan, then a completed order with its cost and variance.</li><li>Accounting: the Approvals inbox. Show that a user can't approve their own document.</li><li>Transfers: the QR label, scanned on your phone.</li></ul></article>
+    <article class="ticket"><h3>3. Architecture</h3><div class="meta"><span class="chip t">7 min</span></div>
+      <ul><li>The diagram above, left to right.</li><li>Inside the app, three layers: route handler → service → repository. Only repositories touch Prisma.</li><li>Why the worker is a separate process.</li></ul></article>
+    <article class="ticket"><h3>4. Key decisions</h3><div class="meta"><span class="chip t">10 min</span></div>
+      <ul><li>Pick 5 or 6 from the decisions table: ledger, concurrency, auth, queues, AI safety, one image.</li><li>Give the trade-off for each one. Engineers trust a decision more when you name its cost.</li></ul></article>
+    <article class="ticket"><h3>5. Ship and run</h3><div class="meta"><span class="chip t">10 min</span><span class="chip">DevOps</span></div>
+      <ul><li>CI checks, then <code>deploy/deploy.sh</code> live. It takes about a minute, so run it while you talk.</li><li>Rollback, backups, network rules, logs.</li></ul></article>
+    <article class="ticket"><h3>6. Gaps and next steps</h3><div class="meta"><span class="chip t">5 min</span><span class="chip">PM</span></div>
+      <ul><li>Say the gaps yourself before they find them.</li><li>Offer a short list of next steps with rough sizes, then take questions.</li></ul>
+      <p class="say">"Here is what I'd harden first for production."</p></article>
+  </div>
+</div></section>
+
+<section class="band tight" id="decisions"><div class="wrap">
+  <h2>The decisions, the reasons and what they cost</h2>
+  <p class="lead">Each row is backed by code in the repo and a dated note in <code>docs/</code>. Patterns are described in <code>docs/architecture.md</code>.</p>
+  <table class="stack">
+    <thead><tr><th>Decision</th><th>Why</th><th>Trade-off</th></tr></thead>
+    <tbody>
+      <tr><td>One Next.js app for UI and API (the planned separate Fastify server was dropped)</td><td>One codebase, one image, one deploy. Server pages read data directly, without an extra network hop.</td><td>UI and API scale together. That is fine at this size.</td></tr>
+      <tr><td>Layers: route → service → repository</td><td>Validation (zod) at the edge, business rules in services, and SQL only in repositories. Each layer can be tested on its own.</td><td>Simple CRUD needs more files.</td></tr>
+      <tr><td>PostgreSQL + Prisma with tracked migrations (never <code>db push</code>). Decimal for money and quantities</td><td>Schema changes are reviewable and repeatable. CI applies every migration from scratch on each run. Floating-point rounding never touches pesos or kilos.</td><td>Prisma needs raw SQL for row locks and window functions.</td></tr>
+      <tr><td>Append-only stock ledger, with the level updated in the same transaction</td><td>Every movement names the document that caused it. A daily 06:00 job checks the ledger against stock levels.</td><td>Two writes per movement, plus a reconciliation job.</td></tr>
+      <tr><td>Concurrency handled in the database</td><td>Status changes put the expected status in the UPDATE's WHERE, so zero rows matched means 409. Running totals lock the parent row with <code>SELECT … FOR UPDATE</code>, and locks are always taken in a fixed order to avoid deadlocks. Covered by <code>concurrency.test.ts</code>.</td><td>More careful repository code.</td></tr>
+      <tr><td>Auth: JWT in an httpOnly cookie (8 h), checked by middleware on every request</td><td>One gate for every page and API. Role guards by path, plus action checks in services, e.g. accounting may approve but not edit. Nobody approves their own work.</td><td>A token can't be revoked before it expires. A deleted user is caught by a re-check on each page load.</td></tr>
+      <tr><td>BullMQ on Redis, in a separate worker process</td><td>Notifications, email, schedules and AI run off the request path. If the queue fails, the user's action still succeeds. Jobs have fixed ids and emails use an idempotency key, so a retry never sends twice.</td><td>One more process and Redis to run.</td></tr>
+      <tr><td>Live updates: Redis pub/sub → Server-Sent Events</td><td>The event carries no data. The browser just reloads through the normal API, so there is a single read path and the same permission checks.</td><td>Needs a long-running Node server, not serverless.</td></tr>
+      <tr><td>AI behind one gateway; code does the maths and the AI only explains</td><td>Every call is logged with its cost and checked against a monthly budget. Model output is validated with zod. The SQL tool uses a Postgres role that is read-only, can see only the granted columns (never password hashes or emails) and times out after 5 s. Write actions are drafts until the user confirms.</td><td>The AI reader can see every branch's rows, so the assistant is limited to three roles. Row-level security is a later step.</td></tr>
+      <tr><td>One image, configured at run time</td><td>The build uses placeholder settings. The same image runs as app, worker, migrate or seed in any environment, with no secrets in it. Config is validated at start-up.</td><td>Pages that read config must render per request.</td></tr>
+      <tr><td>PWA without offline data</td><td>Installable on phones, with camera QR scanning and an offline notice.</td><td>Offline entry would need sync and conflict handling. Left out on purpose.</td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<section class="band tight" id="pipeline"><div class="wrap">
+  <h2>From commit to live</h2>
+  <div class="pipe">
+    <div class="step ci"><b>Push or PR</b><span>GitHub Actions</span></div>
+    <div class="step ci"><b>Typecheck, lint</b><span>plus <code>prisma validate</code></span></div>
+    <div class="step ci"><b>Production build</b><span>catches Edge-runtime bugs</span></div>
+    <div class="step ci"><b>Tests</b><span>real Postgres 16 + Redis 7, migrations from scratch</span></div>
+    <div class="step cd"><b>Build image</b><span>tag = commit; dirty tree refused</span></div>
+    <div class="step cd"><b>Push to ACR</b><span>linux/amd64</span></div>
+    <div class="step cd"><b>Migrate</b><span>fails → old version keeps running</span></div>
+    <div class="step cd"><b>compose up</b><span>then wait for /login 200</span></div>
+  </div>
+  <p class="legend">Green: CI on every push and PR. Orange: <code>deploy/deploy.sh</code>, run by hand. It reaches the VM through <code>az vm run-command</code>, so no SSH key is needed. Rollback: <code>deploy/deploy.sh &lt;tag&gt;</code>. Images are kept for 7 days.</p>
+  <div class="two">
+    <div class="card"><h3>The image</h3><ul>
+      <li>Multi-stage Dockerfile on Node 22 Debian slim.</li><li>Runs as the non-root <code>node</code> user. Code is read-only to the process.</li><li>The build cache is dropped from the final image. Nothing secret is baked in.</li></ul></div>
+    <div class="card"><h3>Tests (Vitest)</h3><ul>
+      <li>11 unit files: middleware guards, FEFO lot picking, decimals, dates, demo restrictions.</li><li>5 integration files run the real services against a real database: procurement, production, transfers and concurrency.</li><li>The test setup refuses to start unless the database name ends in <code>_test</code>.</li></ul></div>
+  </div>
+</div></section>
+
+<section class="band tight" id="ops"><div class="wrap">
+  <h2>How it runs</h2>
+  <table class="stack">
+    <thead><tr><th>Area</th><th>What is in place</th></tr></thead>
+    <tbody>
+      <tr><td>Network</td><td>The NSG allows 80 and 443 from anywhere, and SSH only from one home IP. Redis and port 3000 are never published. Caddy gets the Let's Encrypt certificate itself.</td></tr>
+      <tr><td>Database</td><td>Azure Database for PostgreSQL (B1ms). Its firewall allows the VM's IP only, and TLS is required. The app's login is separate from the AI's read-only login.</td></tr>
+      <tr><td>Secrets</td><td><code>.env</code> exists only on the VM (mode 600), never in git or the image. The VM pulls from the registry with its managed identity (pull-only); the registry's admin user is off.</td></tr>
+      <tr><td>Backups</td><td>Nightly <code>pg_dump</code> at 02:00 Manila, kept for 14 days. A restore was tested into a scratch database. Azure's own 7-day point-in-time restore is there as a fallback.</td></tr>
+      <tr><td>Logs</td><td><code>docker compose logs</code>, rotated at 3 × 10 MB per container. AI calls, assistant questions and emails also have their own logs in the admin pages.</td></tr>
+      <tr><td>Footprint</td><td>All four containers use about 250 MB on a 1 GB VM with 2 GB of swap.</td></tr>
+      <tr><td>Cost guard</td><td>AI spend has two caps: the app's $5 monthly budget and a spend limit on the Anthropic workspace. Azure has a $1 budget alert.</td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<section class="band tight" id="gaps"><div class="wrap">
+  <h2>Gaps and risks: say them first</h2>
+  <div class="two">
+    <div class="card"><h3>Infrastructure</h3><ul>
+      <li><b>Single VM, no high availability.</b> A VM restart means downtime. Fine for a demo; production would need two instances behind a load balancer or a managed container service.</li>
+      <li><b>Deploys are manual.</b> The script is ready for GitHub Actions; it only needs an Azure service principal stored in GitHub secrets.</li>
+      <li><b>No uptime alerts</b> and no smoke tests (e.g. Playwright) against the live site.</li>
+      <li><b>The app connects as the database admin</b>, because migrations create the AI role. A separate least-privilege app login is next.</li>
+      <li><b>Hosting cost:</b> the Taiwan North region turned out not to be covered by the free offer. It costs about US$1.40 a day, paid by the trial credit until about 4 January 2027. That needs a decision before then: move to a free region the AI API serves, or pay.</li></ul></div>
+    <div class="card"><h3>Product</h3><ul>
+      <li>No user management screen yet. Users are added by seed or the admin-only register API.</li>
+      <li>No raw-material write-offs or stock counts.</li>
+      <li>No POS or accounting integration. Reports export to Excel and PDF.</li>
+      <li>The AI reader has no row-level security, so the assistant is limited to Admin, Accounting and Production.</li>
+      <li>JWTs can't be revoked before their 8 hours are up.</li></ul></div>
+  </div>
+</div></section>
+
+<section class="band tight" id="incidents"><div class="wrap">
+  <h2>Incidents worth telling</h2>
+  <p class="lead">DevOps teams warm to honest stories. Tell each one as: what happened, how it was found, and what changed so it can't happen again.</p>
+  <div class="two">
+    <div class="card"><h3>The API refused the whole region</h3><p>In Hong Kong, the AI kept failing with "key rejected". From the VM, even a fake key got 403, while from the Philippines it got 401. So the block was regional, not the key. The whole stack was moved to Taiwan North with the Azure CLI the same day, and the old resources were deleted.</p></div>
+    <div class="card"><h3>A password printed in an error</h3><p><code>docker run --env-file</code> keeps quote marks, so <code>psql</code> rejected the URL and printed it, password included. The password was rotated at once. Remote output is now masked, and the docs warn about the flag.</p></div>
+    <div class="card"><h3>A script cut short</h3><p><code>docker compose run</code> read the rest of a stdin-fed script as its own input, so the seed stopped halfway. Fixed with <code>&lt;/dev/null</code> on every compose command in remote scripts.</p></div>
+    <div class="card"><h3>Bugs that only showed in production builds</h3><p>bcrypt was pulled into the Edge middleware, and the ESLint config was broken. <code>next dev</code> hid both. CI now runs a full production build on every push.</p></div>
+  </div>
+</div></section>
+
+<section class="band tight" id="questions"><div class="wrap">
+  <h2>Questions to expect</h2>
+  <details><summary>Why not microservices or Kubernetes?</summary><p>One team, one domain, and a 1 GB server. A modular monolith with clear layers keeps deploys simple. The worker is already separate, so it can scale on its own. If load grows, the same image can run on a managed container service without code changes.</p></details>
+  <details><summary>How do you stop two people approving the same thing, or stock going negative?</summary><p>In the database, not in app memory. Conditional updates make a second approval get a 409. Row locks serialise running totals. Lots are locked in id order before goods are taken. The integration tests run two approvals of the same document at once, for every document type, and check the stock moves only once.</p></details>
+  <details><summary>What happens if Redis or the worker goes down?</summary><p>User actions still commit, because enqueueing is wrapped after the commit. Notifications and emails are delayed, not lost from the record: the bell reads from the database, and email is only a copy. Redis runs with append-only persistence.</p></details>
+  <details><summary>How do you roll back a bad release, or a bad migration?</summary><p>Run <code>deploy/deploy.sh &lt;previous tag&gt;</code>; images are kept for 7 days. A failed migration stops the deploy before the containers change. For bad data, there are the nightly dump and Azure's point-in-time restore.</p></details>
+  <details><summary>Can the AI leak or change data?</summary><p>It reads through a Postgres role with SELECT only on chosen columns, read-only sessions and a 5 s timeout. It cannot write: drafts need a person to confirm them, and the document is then created under that person's name through the normal services. Every question and lookup is logged.</p></details>
+  <details><summary>How long did it take, and how was it managed?</summary><p>A 12-week sprint plan, about 160 commits since late June 2026, one branch and pull request per task, a dated change note for every feature, and a progress file against the plan.</p></details>
+  <details><summary>What would you do next for production?</summary><p>In order: deploy from CI on merge, smoke tests and uptime alerts, a least-privilege database login, then high availability (two app instances plus managed Redis), a user management screen, and row-level security for the AI.</p></details>
+</div></section>
+
+<section class="band tight" id="learn"><div class="wrap">
+  <h2>How to prepare</h2>
+  <div class="two">
+    <div class="card"><h3>Know these files well</h3><ul>
+      <li><code>middleware.ts</code>: auth and role guards.</li>
+      <li><code>repositories/inventory.repository.ts</code>: <code>stockIn</code> and <code>stockOut</code>, the ledger.</li>
+      <li><code>services/ai.service.ts</code> and <code>lib/claude.ts</code>: the AI gateway and budget.</li>
+      <li><code>prisma/migrations/20261119100000_ai_reader_role</code>: the AI's read-only role.</li>
+      <li><code>Dockerfile</code>, <code>deploy/compose.yml</code>, <code>deploy/deploy.sh</code>, <code>.github/workflows/ci.yml</code>.</li></ul></div>
+    <div class="card"><h3>Rehearse</h3><ul>
+      <li>Run <code>/rederive</code>: it asks you why each design choice was made, so you can explain it in your own words.</li>
+      <li>Ask me to play the DevOps lead, then the PM, and grill you. I'll correct anything the code doesn't back up.</li>
+      <li>Do one timed run of the agenda, including a live <code>deploy.sh</code>.</li></ul></div>
+  </div>
+  <footer>Written from the repository, <code>docs/architecture.md</code>, <code>docs/deployment.md</code> and the deploy notes, as of 10 December 2026.</footer>
+</div></section>
+</main>
+</body>
+</html>
